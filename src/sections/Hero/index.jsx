@@ -29,10 +29,42 @@ const PARTICLES = [
 ]
 
 const STORY_CARDS = [
-  { emoji: '📖', label: 'Stories',  accent: '#FFA02E', pos: { left: '-14%',  top: '15%'     }, floatAmt: 7, delay: 0.0  },
-  { emoji: '🌱', label: 'Growth',   accent: '#9AD872', pos: { right: '-11%', top: '12%'     }, floatAmt: 9, delay: 0.30 },
-  { emoji: '🤝', label: 'Together', accent: '#9AD872', pos: { right: '-9%',  bottom: '18%'  }, floatAmt: 6, delay: 0.55 },
-  { emoji: '🪔', label: 'Wisdom',   accent: '#FFA02E', pos: { left: '-11%',  bottom: '20%'  }, floatAmt: 8, delay: 0.80 },
+  {
+    emoji: '📖',
+    label: 'Stories',
+    accent: '#FFA02E',
+    pos: { left: '2%', top: '12%' },
+    mobilePos: { left: '2%', top: '8%' },
+    floatAmt: 7,
+    delay: 0.0,
+  },
+  {
+    emoji: '🌱',
+    label: 'Growth',
+    accent: '#9AD872',
+    pos: { right: '2%', top: '10%' },
+    mobilePos: { right: '2%', top: '8%' },
+    floatAmt: 9,
+    delay: 0.30,
+  },
+  {
+    emoji: '🤝',
+    label: 'Together',
+    accent: '#9AD872',
+    pos: { right: '4%', bottom: '14%' },
+    mobilePos: { right: '2%', bottom: '8%' },
+    floatAmt: 6,
+    delay: 0.55,
+  },
+  {
+    emoji: '🪔',
+    label: 'Wisdom',
+    accent: '#FFA02E',
+    pos: { left: '4%', bottom: '16%' },
+    mobilePos: { left: '2%', bottom: '8%' },
+    floatAmt: 8,
+    delay: 0.80,
+  },
 ]
 
 const ORBIT_DOTS = [0, 72, 144, 216, 288]
@@ -192,7 +224,9 @@ export default function HeroSection() {
         </motion.div>
 
         {/* RIGHT */}
-        <motion.div style={{ x: illX, y: illY }} className="relative flex items-center justify-center h-[480px] lg:h-[570px]"
+<motion.div
+  style={{ x: illX, y: illY }}
+  className="relative flex items-center justify-center h-[320px] lg:h-[650px] overflow-visible"
           initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.15, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
 
@@ -235,9 +269,28 @@ export default function HeroSection() {
               style={{ background: 'linear-gradient(to top, rgba(58,114,40,0.60), transparent)' }} />
           </div>
 
-          {/* Story cards */}
+          {/* Story cards — inside bounds on mobile, outside on lg+ */}
           {STORY_CARDS.map((card, i) => (
-            <motion.div key={i} className="absolute flex flex-col items-center gap-1.5 rounded-2xl shadow-card select-none overflow-hidden"
+            <motion.div key={i}
+              className="absolute flex flex-col items-center gap-1.5 rounded-2xl shadow-card select-none overflow-hidden lg:hidden"
+              style={{ ...card.mobilePos, background: 'rgba(255,253,224,0.94)', backdropFilter: 'blur(12px)', border: `1px solid ${card.accent}40` }}
+              initial={{ opacity: 0, scale: 0.65 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -card.floatAmt, 0] }}
+              transition={{
+                opacity: { duration: 0.5, delay: 1.0 + card.delay },
+                scale:   { duration: 0.55, delay: 1.0 + card.delay, ease: [0.34, 1.56, 0.64, 1] },
+                y:       { duration: 3.8 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: card.delay },
+              }}>
+              <div className="w-full h-1 rounded-t-2xl" style={{ background: card.accent, opacity: 0.8 }} />
+              <div className="px-2.5 pb-2 flex flex-col items-center gap-0.5">
+                <span className="text-lg mt-1">{card.emoji}</span>
+                <span className="font-body text-[10px] font-semibold tracking-wide" style={{ color: '#468432' }}>{card.label}</span>
+              </div>
+            </motion.div>
+          ))}
+          {STORY_CARDS.map((card, i) => (
+            <motion.div key={`lg-${i}`}
+              className="hidden lg:flex absolute z-20 flex-col items-center gap-1.5 rounded-2xl shadow-card select-none overflow-hidden"
               style={{ ...card.pos, background: 'rgba(255,253,224,0.94)', backdropFilter: 'blur(12px)', border: `1px solid ${card.accent}40` }}
               initial={{ opacity: 0, scale: 0.65 }}
               animate={{ opacity: 1, scale: 1, y: [0, -card.floatAmt, 0] }}

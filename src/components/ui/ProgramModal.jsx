@@ -163,7 +163,7 @@ export default function ProgramModal({ program, onClose }) {
 
         {/* Modal panel — soft rise, no bounce */}
         <motion.div
-          className="relative z-10 w-full sm:max-w-4xl max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col"
+          className="relative z-10 w-full lg:w-[92vw] xl:w-[88vw] max-w-[1400px] h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-visible flex flex-col"
           style={{ background: '#FFFDE0', boxShadow: '0 40px 100px rgba(28,58,20,0.35)' }}
           initial={{ y: 60,  opacity: 0, scale: 0.96, filter: 'blur(4px)' }}
           animate={{ y: 0,   opacity: 1, scale: 1,    filter: 'blur(0px)' }}
@@ -183,16 +183,27 @@ export default function ProgramModal({ program, onClose }) {
               style={{ background: `radial-gradient(circle at 80% 20%, ${accent}25 0%, transparent 65%)`, filter: 'blur(20px)' }} />
 
             {/* Close button */}
-            <motion.button
-              className="absolute top-4 right-4 lg:top-5 lg:right-5 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer border-0"
-              style={{ background: 'rgba(255,255,255,0.12)', color: 'rgba(255,253,224,0.80)' }}
-              onClick={onClose}
-              whileHover={{ background: 'rgba(255,255,255,0.22)', scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              aria-label="Close"
-            >
-              <HiOutlineXMark size={18} />
-            </motion.button>
+<motion.button
+  type="button"
+  className="absolute top-4 right-4 lg:top-5 lg:right-5 z-[500] w-10 h-10 rounded-full flex items-center justify-center cursor-pointer border-0"
+  style={{
+    background: 'rgba(255,255,255,0.16)',
+    color: '#FFFDE0',
+    backdropFilter: 'blur(10px)',
+  }}
+  onClick={(e) => {
+    e.stopPropagation()
+    onClose()
+  }}
+  whileHover={{
+    background: 'rgba(255,255,255,0.24)',
+    scale: 1.08,
+  }}
+  whileTap={{ scale: 0.92 }}
+  aria-label="Close"
+>
+  <HiOutlineXMark size={20} />
+</motion.button>
 
             {/* Identity */}
             <div className="flex items-start gap-5 relative z-10">
@@ -234,7 +245,7 @@ export default function ProgramModal({ program, onClose }) {
           <div
             ref={scrollRef}
             data-lenis-prevent              /* tell Lenis to not intercept wheel events here */
-            className="modal-scroll flex-1 overflow-y-auto px-6 py-7 lg:px-10 lg:py-8 flex flex-col gap-8"
+            className="modal-scroll flex-1 overflow-y-auto px-6 py-7 px-2 lg:px-6 lg:px-10 lg:py-8 flex flex-col gap-8"
             style={{
               overscrollBehavior:      'contain',
               scrollBehavior:          'smooth',

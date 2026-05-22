@@ -15,7 +15,6 @@ function FloatField({ label, type = 'text', value, onChange, required, children 
   const active = focused || value.length > 0
 
   if (children) {
-    // Select field
     return (
       <div className="relative">
         <label
@@ -96,7 +95,6 @@ function FloatTextarea({ label, value, onChange, required }) {
         style={{
           top:      active ? '8px'   : '18px',
           fontSize: active ? '10px'  : '14px',
-          color:    active ? '#468432' : 'rgba(70,132,0.48)',
           letterSpacing: active ? '0.08em' : '0',
           color:    active ? '#468432' : 'rgba(70,132,50,0.48)',
         }}
@@ -131,12 +129,13 @@ function ContactCard({ icon: Icon, label, value, href, delay }) {
       href={href}
       target={href?.startsWith('http') ? '_blank' : undefined}
       rel="noopener noreferrer"
-      className="flex items-center gap-4 p-5 rounded-2xl group cursor-pointer"
+      className="flex items-center gap-3 p-4 rounded-2xl group cursor-pointer"
       style={{
-        background:  'rgba(255,253,224,0.75)',
-        border:      '1.5px solid rgba(154,216,114,0.40)',
-        boxShadow:   '0 2px 16px rgba(70,132,50,0.07)',
+        background:     'rgba(255,253,224,0.75)',
+        border:         '1.5px solid rgba(154,216,114,0.40)',
+        boxShadow:      '0 2px 16px rgba(70,132,50,0.07)',
         textDecoration: 'none',
+        minWidth:       0,
       }}
       initial={{ opacity: 0, x: -24, filter: 'blur(5px)' }}
       whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
@@ -144,15 +143,32 @@ function ContactCard({ icon: Icon, label, value, href, delay }) {
       transition={{ delay, duration: 0.60, ease: [0.16, 1, 0.30, 1] }}
       whileHover={{ y: -3, boxShadow: '0 8px 32px rgba(70,132,50,0.16)', borderColor: 'rgba(70,132,50,0.50)' }}
     >
-      <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+      {/* Icon */}
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
         style={{ background: 'rgba(154,216,114,0.28)', border: '1px solid rgba(70,132,50,0.18)' }}>
-        <Icon size={18} style={{ color: '#468432' }} />
+        <Icon size={17} style={{ color: '#468432' }} />
       </div>
-      <div>
-        <p className="font-body text-[10px] font-semibold tracking-[0.18em] uppercase mb-0.5"
-          style={{ color: 'rgba(70,132,50,0.50)' }}>{label}</p>
-        <p className="font-body text-sm font-medium group-hover:text-[#468432] transition-colors duration-200"
-          style={{ color: '#1E2A14' }}>{value}</p>
+
+      {/* Text — min-w-0 + overflow-hidden prevent blowout */}
+      <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
+        <p className="font-body text-[9px] font-semibold tracking-[0.20em] uppercase mb-0.5"
+          style={{ color: 'rgba(70,132,50,0.50)' }}>
+          {label}
+        </p>
+        <p
+          className="font-body font-medium leading-snug group-hover:text-[#468432] transition-colors duration-200"
+          style={{
+  color: '#1E2A14',
+  fontSize: 'clamp(12px, 1.2vw, 14px)',
+  fontVariantNumeric: 'tabular-nums',
+  letterSpacing: label === 'Call Us' ? '0.02em' : 'normal',
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+}}
+        >
+          {value}
+        </p>
       </div>
     </motion.a>
   )
@@ -174,7 +190,6 @@ export default function ContactPage() {
   function handleSubmit(e) {
     e.preventDefault()
     setSubmitting(true)
-    // Simulate async (replace with real API call later)
     setTimeout(() => {
       setSubmitting(false)
       setSubmitted(true)
@@ -192,7 +207,6 @@ export default function ContactPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-48 pointer-events-none"
           style={{ background: 'radial-gradient(ellipse, rgba(255,160,46,0.14) 0%, transparent 65%)', filter: 'blur(40px)' }} aria-hidden />
 
-        {/* Leaf accents */}
         <motion.div className="absolute top-12 right-10 pointer-events-none"
           animate={{ rotate: [-5,5,-5], y: [0,-7,0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}>
           <LeafB color="#9AD872" size={28} opacity={0.18} />
@@ -216,7 +230,8 @@ export default function ContactPage() {
             className="font-heading font-semibold mb-4"
             style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', color: '#FFEF91', lineHeight: 1.1 }}
           />
-          <motion.p className="font-heading italic text-lg"
+          <motion.p
+            className="font-heading italic text-base lg:text-lg px-4"
             style={{ color: 'rgba(255,160,46,0.65)' }}
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.65, ease: [0.16, 1, 0.30, 1] }}>
@@ -224,7 +239,6 @@ export default function ContactPage() {
           </motion.p>
         </div>
 
-        {/* Wave into content */}
         <div className="absolute bottom-0 left-0 right-0 pointer-events-none" aria-hidden>
           <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-10 lg:h-12"
             style={{ fill: '#FFFDE0' }}>
@@ -236,10 +250,10 @@ export default function ContactPage() {
       {/* ── Main content ── */}
       <section className="py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-12 lg:gap-16 items-start">
 
             {/* LEFT — Contact info */}
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-8 min-w-0">
               <motion.div
                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.65, ease: [0.16, 1, 0.30, 1] }}>
@@ -256,7 +270,8 @@ export default function ContactPage() {
                 </p>
               </motion.div>
 
-              <div className="flex flex-col gap-3">
+              {/* Contact cards */}
+              <div className="flex flex-col gap-3 min-w-0">
                 <ContactCard icon={HiOutlineEnvelope} label="Email Us"
                   value="mysanskaram@gmail.com" href="mailto:mysanskaram@gmail.com" delay={0.15} />
                 <ContactCard icon={HiOutlinePhone} label="Call Us"
@@ -291,7 +306,7 @@ export default function ContactPage() {
 
             {/* RIGHT — Form */}
             <motion.div
-              className="rounded-4xl overflow-hidden"
+              className="rounded-4xl overflow-hidden min-w-0"
               style={{ background: 'rgba(255,253,224,0.85)', backdropFilter: 'blur(16px)', border: '1.5px solid rgba(154,216,114,0.40)', boxShadow: '0 4px 40px rgba(70,132,50,0.10)' }}
               initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
               whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -302,7 +317,7 @@ export default function ContactPage() {
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
-                    className="p-7 lg:p-10 flex flex-col gap-5"
+                    className="p-6 lg:p-10 flex flex-col gap-5"
                     initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.35 }}>
 

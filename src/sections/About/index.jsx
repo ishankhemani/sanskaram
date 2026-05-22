@@ -88,8 +88,10 @@ export default function AboutSection() {
 
           {/* LEFT — Illustration */}
           <motion.div variants={fadeInLeft} initial="hidden" whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }} style={{ y: illustY }} className="relative">
-            <div className="relative w-full aspect-square max-w-[500px] mx-auto lg:mx-0">
+            viewport={{ once: true, margin: '-80px' }} style={{ y: illustY }} className="relative flex flex-col gap-4 lg:block lg:pb-0">
+
+            {/* Illustration card */}
+<div className="relative w-full aspect-square max-w-[580px] mx-auto lg:mx-0 overflow-visible">
               {/* Outer glow */}
               <div className="absolute inset-0 rounded-[44px] blur-3xl scale-90 pointer-events-none"
                 style={{ background: 'rgba(154,216,114,0.25)' }} />
@@ -129,31 +131,105 @@ export default function AboutSection() {
                   </div>
                 </div>
               </div>
+
+              {/* Desktop-only: floating badges on corners of illustration */}
+<motion.div
+  className="hidden lg:flex absolute -bottom-10 -left-12 z-30 rounded-2xl px-4 py-3 items-center gap-3"
+  style={{
+    background: 'rgba(255,253,224,0.95)',
+    backdropFilter: 'blur(12px)',
+    border: '1px solid rgba(154,216,114,0.45)',
+    boxShadow: '0 4px 20px rgba(70,132,50,0.10)',
+  }}
+  initial={{ opacity: 0, y: 18, scale: 0.85 }}
+  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+  viewport={{ once: true }}
+  transition={{
+    delay: 0.7,
+    duration: 0.6,
+    ease: [0.34, 1.56, 0.64, 1],
+  }}
+>
+  <span className="text-2xl select-none">🏆</span>
+
+  <div>
+    <p
+      className="font-body text-sm font-semibold leading-tight"
+      style={{ color: '#468432' }}
+    >
+      Award-Winning
+    </p>
+
+    <p
+      className="font-body text-xs mt-1"
+      style={{ color: '#5A6848' }}
+    >
+      Educational Approach
+    </p>
+  </div>
+</motion.div>
+
+<motion.div
+  className="hidden lg:flex absolute -top-10 -right-12 z-30 rounded-2xl px-4 py-3 items-center gap-3"
+  style={{
+    background: 'rgba(255,253,224,0.95)',
+    backdropFilter: 'blur(12px)',
+    border: '1px solid rgba(154,216,114,0.45)',
+    boxShadow: '0 4px 20px rgba(70,132,50,0.10)',
+  }}
+  initial={{ opacity: 0, y: -18, scale: 0.85 }}
+  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+  viewport={{ once: true }}
+  transition={{
+    delay: 0.9,
+    duration: 0.6,
+    ease: [0.34, 1.56, 0.64, 1],
+  }}
+>
+  <span className="text-2xl select-none">💚</span>
+
+  <div>
+    <p
+      className="font-body text-sm font-semibold leading-tight"
+      style={{ color: '#468432' }}
+    >
+      Trusted by
+    </p>
+
+    <p
+      className="font-body text-xs mt-1"
+      style={{ color: '#5A6848' }}
+    >
+      Growing Families
+    </p>
+  </div>
+</motion.div>
             </div>
 
-            {/* Badge bottom-left */}
-            <motion.div className="absolute -bottom-5 left-2 lg:left-6 rounded-2xl px-4 py-3 flex items-center gap-3"
-              style={{ background: 'rgba(255,253,224,0.95)', backdropFilter: 'blur(12px)', border: '1px solid rgba(154,216,114,0.45)', boxShadow: '0 4px 20px rgba(70,132,50,0.10)' }}
-              initial={{ opacity: 0, y: 18, scale: 0.85 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}>
-              <span className="text-xl select-none">🏆</span>
-              <div>
-                <p className="font-body text-xs font-semibold leading-tight" style={{ color: '#468432' }}>Award-Winning</p>
-                <p className="font-body text-[10px] mt-0.5" style={{ color: '#5A6848' }}>Educational Approach</p>
-              </div>
-            </motion.div>
+            {/* Mobile-only: badges in a row below the illustration */}
+            <div className="flex lg:hidden items-stretch gap-3 max-w-[500px] mx-auto w-full px-1">
+              <motion.div className="flex-1 flex items-center gap-3 rounded-2xl px-4 py-3"
+                style={{ background: 'rgba(255,253,224,0.95)', backdropFilter: 'blur(12px)', border: '1px solid rgba(154,216,114,0.45)', boxShadow: '0 4px 20px rgba(70,132,50,0.10)' }}
+                initial={{ opacity: 0, y: 14, scale: 0.88 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}>
+                <span className="text-2xl select-none">💚</span>
+                <div>
+                  <p className="font-body text-xs font-semibold leading-tight" style={{ color: '#468432' }}>Trusted by</p>
+                  <p className="font-body text-[10px] mt-0.5" style={{ color: '#5A6848' }}>Growing Families</p>
+                </div>
+              </motion.div>
+              <motion.div className="flex-1 flex items-center gap-3 rounded-2xl px-4 py-3"
+                style={{ background: 'rgba(255,253,224,0.95)', backdropFilter: 'blur(12px)', border: '1px solid rgba(154,216,114,0.45)', boxShadow: '0 4px 20px rgba(70,132,50,0.10)' }}
+                initial={{ opacity: 0, y: 14, scale: 0.88 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true }} transition={{ delay: 0.9, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}>
+                <span className="text-2xl select-none">🏆</span>
+                <div>
+                  <p className="font-body text-xs font-semibold leading-tight" style={{ color: '#468432' }}>Award-Winning</p>
+                  <p className="font-body text-[10px] mt-0.5" style={{ color: '#5A6848' }}>Educational Approach</p>
+                </div>
+              </motion.div>
+            </div>
 
-            {/* Badge top-right */}
-            <motion.div className="absolute -top-4 right-2 lg:right-6 rounded-2xl px-4 py-3 flex items-center gap-3"
-              style={{ background: 'rgba(255,253,224,0.95)', backdropFilter: 'blur(12px)', border: '1px solid rgba(154,216,114,0.45)', boxShadow: '0 4px 20px rgba(70,132,50,0.10)' }}
-              initial={{ opacity: 0, y: -18, scale: 0.85 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }} transition={{ delay: 0.9, duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}>
-              <span className="text-xl select-none">💚</span>
-              <div>
-                <p className="font-body text-xs font-semibold leading-tight" style={{ color: '#468432' }}>Trusted by</p>
-                <p className="font-body text-[10px] mt-0.5" style={{ color: '#5A6848' }}>Growing Families</p>
-              </div>
-            </motion.div>
           </motion.div>
 
           {/* RIGHT — Content */}
